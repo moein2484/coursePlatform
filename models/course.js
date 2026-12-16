@@ -1,0 +1,63 @@
+import mongoose from "mongoose";
+
+const schema = mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    description: {
+      type: String,
+      required: true,
+    },
+    cover: {
+      type: String,
+      required: true,
+    },
+    support: {
+      type: String,
+      required: true,
+    },
+    href: {
+      type: String,
+      required: true,
+    },
+    price: {
+      type: Number,
+      required: true,
+    },
+    status: {
+      type: String, // complete - presell - ...
+      required: true,
+    },
+    discount: {
+      type: Number,
+      required: true,
+    },
+    categoryID: {
+      type: mongoose.Types.ObjectId,
+      ref: "category",
+      required: true,
+    },
+    creator: {
+      type: mongoose.Types.ObjectId,
+      ref: "User",
+    },
+  },
+  { timestamps: true }
+);
+
+schema.virtual("sessions", {
+  ref: "Session",
+  localField: "_id",
+  foreignField: "course",
+});
+
+schema.virtual("comments", {
+  ref: "Comment",
+  localField: "_id",
+  foreignField: "course",
+});
+
+const CourseModel = mongoose.model("Course", schema);
+export default CourseModel;
